@@ -1,0 +1,36 @@
+<div class="gallery-container page-transition">
+  <div class="gallery-header">
+    <button mat-icon-button routerLink="/">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h3>Nuestros Momentos Especiales</h3>
+  </div>
+
+  <div class="banner-wrapper">
+    <div class="banner-container" [style.transform]="'translateX(-' + currentIndex * 100 + '%)'">
+      <div class="banner-slide" *ngFor="let banner of fotosBanner">
+        <img [src]="'/' + banner" alt="Banner">
+      </div>
+    </div>
+    
+    <button class="banner-btn prev" (click)="prevSlide()"> <mat-icon>chevron_left</mat-icon> </button>
+    <button class="banner-btn next" (click)="nextSlide()"> <mat-icon>chevron_right</mat-icon> </button>
+  </div>
+
+  <div class="loader-container" *ngIf="loading">
+    <div class="loader"></div>
+    <p class="loading-text">Cargando nuestros recuerdos...</p>
+  </div>
+
+  <div class="photo-grid" [class.hidden]="loading">
+    <div class="photo-item" *ngFor="let foto of misFotos">
+      <mat-card class="photo-card">
+        <img [src]="foto.url" [alt]="foto.titulo" (load)="onImageLoad()">
+        <div class="photo-overlay">
+          <p class="photo-date">{{ foto.fecha }}</p>
+          <p class="photo-desc">{{ foto.titulo }}</p>
+        </div>
+      </mat-card>
+    </div>
+  </div>
+</div>

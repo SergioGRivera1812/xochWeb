@@ -1,0 +1,28 @@
+<div class="notas-page page-transition">
+  <div class="gallery-header">
+    <button mat-icon-button routerLink="/"> <mat-icon>arrow_back</mat-icon> </button>
+    <h1>Cartas para mi princesa</h1>
+  </div>
+
+  <div class="backdrop" *ngIf="notaActiva" (click)="notaActiva = null"></div>
+
+  <div class="notas-grid">
+    <div class="envelope-container" 
+         *ngFor="let nota of notas" 
+         [class.is-active]="notaActiva === nota"
+         (click)="toggleNota(nota)">
+      
+      <div class="envelope" [style.background-color]="nota.color">
+        <div class="flap"></div>
+        <div class="pocket"></div>
+        <div class="letter">
+          <div class="letter-inner">
+            <h3>{{ nota.titulo }}</h3>
+            <p>{{ nota.mensaje }}</p>
+          </div>
+        </div>
+      </div>
+      <p class="label">{{ nota.titulo }}</p>
+    </div>
+  </div>
+</div>

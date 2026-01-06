@@ -1,1 +1,42 @@
 /* You can add global styles to this file, and also import other style files */
+
+html, body { height: 100%; }
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+.romantic-title {
+  font-family: 'Dancing Script', cursive;
+}
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, #fdf5f2 0%, #f7e9e3 100%);
+  z-index: -1; 
+  will-change: transform;
+}
+.page-transition {
+  animation: fadeInPage 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  max-width: 100vw;
+  position: relative;
+  will-change: opacity, transform; 
+}
+
+@keyframes fadeInPage {
+  from {
+    opacity: 0;
+    transform: translateY(10px); 
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

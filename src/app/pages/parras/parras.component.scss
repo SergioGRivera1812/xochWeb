@@ -1,0 +1,494 @@
+.parras-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(253, 245, 230, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(141, 110, 99, 0.2);
+  display: flex;
+  align-items: center;
+  padding: 15px 30px;
+  margin-bottom: 30px;
+  width: 100%;
+
+  .back-button {
+    color: #5d4037;
+    margin-right: 20px;
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: scale(1.2);
+    }
+  }
+
+  .header-text {
+    flex-grow: 1;
+    text-align: left;
+
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.2rem;
+      color: #5d4037;
+      margin: 0;
+      line-height: 1;
+    }
+
+    p {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      color: #8d6e63;
+      margin: 5px 0 0 0;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+  }
+}
+
+.parras-container {
+  min-height: 100vh;
+  background: #fdf5e6;
+  padding: 20px;
+  background-image: radial-gradient(#d2b48c 0.5px, transparent 0.5px);
+  background-size: 20px 20px;
+  overflow-x: hidden;
+}
+
+/* --- BOTÓN ESPECIAL CON BRILLO Y CORAZONES CORREGIDO --- */
+.special-message-container {
+  text-align: center;
+  margin: 30px 0 50px;
+
+  .special-btn {
+    position: relative;
+    overflow: visible; // CAMBIO CLAVE: Permite que los corazones salgan del botón
+    background: linear-gradient(45deg, #5d4037, #a1887f);
+    color: white;
+    border: none;
+    padding: 18px 35px;
+    border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: bold;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    /* El rayo de luz (Shimmer) */
+    .shimmer {
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      animation: shimmer 3s infinite;
+      pointer-events: none;
+      border-radius: 50px;
+    }
+
+    /* EFECTO HOVER PARA EL BOTÓN Y LOS CORAZONES */
+    &:hover {
+      transform: scale(1.1) translateY(-5px);
+      box-shadow: 0 15px 30px rgba(93, 64, 55, 0.4);
+      background: linear-gradient(45deg, #3e2723, #5d4037);
+
+      /* Al hacer hover al botón, animamos a los hijos .heart */
+      .heart {
+        opacity: 1;
+
+        &.h1 {
+          transform: translateY(-50px) translateX(-20px) rotate(-20deg) scale(1.4);
+        }
+
+        &.h2 {
+          transform: translateY(-65px) scale(1.6);
+        }
+
+        &.h3 {
+          transform: translateY(-50px) translateX(20px) rotate(20deg) scale(1.4);
+        }
+      }
+    }
+
+    .main-icon {
+      animation: pulse 2s infinite;
+      z-index: 1;
+    }
+
+    span {
+      z-index: 1;
+    }
+
+.floating-hearts {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 10;
+
+  .heart {
+    position: absolute;
+    font-size: 20px !important;
+    width: 20px !important;
+    height: 20px !important;
+    color: #ff5252;
+    opacity: 0;
+    top: 15px; 
+    display: inline-block !important;
+    transition: all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+    
+    &.h1 { left: 15%; }
+    &.h2 { left: 45%; }
+    &.h3 { left: 75%; }
+  }
+}
+&:hover {
+  transform: scale(1.1) translateY(-5px);
+  
+  .heart { 
+    opacity: 1 !important; 
+    &.h1 { transform: translateY(-60px) translateX(-25px) rotate(-20deg) scale(1.5) !important; }
+    &.h2 { transform: translateY(-80px) scale(1.8) !important; }
+    &.h3 { transform: translateY(-60px) translateX(25px) rotate(20deg) scale(1.5) !important; }
+  }
+}
+  }
+}
+
+/* --- GRID Y POLAROIDS --- */
+.scrapbook-grid,
+.party-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.photo-item {
+  width: 300px;
+  display: block;
+  opacity: 0;
+  animation: fadeUp 1s ease-out forwards;
+
+  @for $i from 1 through 50 {
+    &:nth-child(#{$i}) {
+      animation-delay: 0.2s;
+    }
+  }
+}
+
+.polaroid {
+  background: white;
+  padding: 15px 15px 40px 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  img,
+  video {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+    border: 1px solid #f0f0f0;
+    background-color: #000;
+  }
+
+  .caption {
+    font-family: 'Dancing Script', cursive;
+    text-align: center;
+    font-size: 1.4rem;
+    color: #5d4037;
+    margin-top: 15px;
+  }
+
+  .tape {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 30px;
+    background: rgba(210, 180, 140, 0.4);
+    backdrop-filter: blur(2px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  }
+}
+
+.photo-item:nth-child(even) .polaroid {
+  transform: rotate(2deg);
+}
+
+.photo-item:nth-child(odd) .polaroid {
+  transform: rotate(-3deg);
+}
+
+.photo-item:hover .polaroid {
+  transform: scale(1.05) rotate(0deg);
+  z-index: 10;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+/* --- BAÚL SECRETO --- */
+.secret-vault {
+  margin-top: 100px;
+  padding-bottom: 100px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  .divider {
+    width: 100%;
+    border-top: 2px dashed #8d6e63;
+    margin-bottom: 50px;
+    text-align: center;
+
+    span {
+      background: #fdf5e6;
+      padding: 0 20px;
+      position: relative;
+      top: -18px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.8rem;
+      color: #5d4037;
+    }
+  }
+}
+
+.lock-card {
+  background: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  max-width: 400px;
+  border: 2px solid #d2b48c;
+
+  .lock-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    color: #bd271e;
+    margin-bottom: 10px;
+  }
+
+  h2 {
+    font-family: 'Montserrat', sans-serif;
+    color: #5d4037;
+    margin: 10px 0;
+  }
+
+  p {
+    color: #8d6e63;
+    margin-bottom: 20px;
+  }
+
+  .unlock-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    input {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #d2b48c;
+      text-align: center;
+      font-size: 1.1rem;
+      outline: none;
+    }
+
+    button {
+      background: #bd271e;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+
+      &:hover {
+        background: #961e18;
+      }
+    }
+  }
+}
+
+/* --- MODAL FAMILIAR --- */
+.family-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeInModal 0.4s ease;
+}
+
+
+
+.family-modal-content {
+  background: #fdf5e6;
+  width: 95%; 
+  max-width: 600px;
+  border-radius: 20px;
+  position: relative;
+  padding: 25px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+  border: 3px solid #d2b48c;
+  animation: scaleUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  h2 {
+    font-family: 'Dancing Script', cursive;
+    color: #5d4037;
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 20px;
+  }
+
+  .video-wrapper {
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    background: #000;
+    line-height: 0; 
+  }
+
+  video {
+    width: 100%;
+    max-height: 70vh; 
+    display: block;
+    outline: none;
+  }
+}
+
+  @keyframes scaleUp {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.close-modal {
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  background: #bd271e;
+  color: white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+
+  &:hover {
+    background: #961e18;
+  }
+}
+
+/* --- MENSAJES Y ANIMACIONES --- */
+.error-message {
+  margin-top: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #bd271e;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  animation: shake 0.4s ease-in-out;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+
+  30% {
+    left: 150%;
+  }
+
+  100% {
+    left: 150%;
+  }
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.6));
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeInModal {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-5px);
+  }
+
+  50% {
+    transform: translateX(5px);
+  }
+
+  75% {
+    transform: translateX(-5px);
+  }
+}

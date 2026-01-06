@@ -1,0 +1,21 @@
+<div class="videos-page page-transition">
+  <div class="gallery-header">
+    <button mat-icon-button routerLink="/"> <mat-icon>arrow_back</mat-icon> </button>
+    <h1>Nuestras Historias</h1>
+  </div>
+
+  <div class="videos-grid">
+    <div class="video-card" *ngFor="let video of videos">
+      <div class="video-wrapper">
+        <video controls playsinline preload="auto">
+          <source [src]="video.url" type="video/mp4">
+          Tu navegador no soporta el formato de video.
+        </video>
+      </div>
+      <div class="video-info">
+        <h3>{{ video.titulo }}</h3>
+        <span>{{ video.fecha }}</span>
+      </div>
+    </div>
+  </div>
+</div>

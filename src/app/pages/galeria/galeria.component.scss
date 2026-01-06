@@ -1,0 +1,211 @@
+.gallery-container {
+  padding: 20px;
+  max-width: 1200px; 
+  margin: 0 auto;    
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gallery-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  width: 100%;
+  position: sticky; 
+  top: 0;
+  z-index: 100;
+  padding: 15px 20px;
+  margin-bottom: 30px;
+  background: rgba(255, 255, 255, 0.4); 
+  backdrop-filter: blur(10px);        
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 0 0 20px 20px;       
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+
+  button { 
+    position: absolute; 
+    left: 20px; 
+    color: #555;
+  }
+
+  h3 { 
+    font-family: 'Dancing Script'; 
+    margin: 0; 
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    color: #444;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+  }
+}
+
+/* Banner Responsivo */
+.banner-wrapper {
+  position: relative;
+  width: 100%;
+  height: clamp(200px, 50vh, 450px); 
+  overflow: hidden;
+  border-radius: 20px;
+  margin-bottom: 40px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.banner-container {
+  display: flex;
+  height: 100%;
+  transition: transform 0.6s cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+.banner-slide {
+  min-width: 100%;
+  height: 100%;
+  display: flex;         
+  justify-content: center;
+  align-items: center;
+  background: rgba(0,0,0,0.03);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; 
+    transition: transform 0.5s ease;
+  }
+}
+.photo-grid {
+  display: grid;
+  width: 100%;
+  gap: 16px; 
+  padding: 20px 0;
+ 
+  grid-template-columns: repeat(4, 1fr); 
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(3, 1fr); 
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(2, 1fr); 
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 8px; 
+  }
+}
+
+/* Card y Overlay */
+.photo-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  cursor: pointer;
+  aspect-ratio: 1 / 1; 
+  height: auto; 
+  margin: 0;
+  backface-visibility: hidden; 
+  transform: translateZ(0);   
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  &:hover img {
+    transform: scale(1.1);
+  }
+
+  .photo-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    color: white;
+    padding: 15px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  &:hover .photo-overlay {
+    opacity: 1;
+  }
+}
+
+/* Botones del Banner */
+.banner-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.6);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  z-index: 2;
+  
+  &.prev { left: 10px; }
+  &.next { right: 10px; }
+  
+  mat-icon { color: #333; font-size: 24px; }
+}
+
+.photo-date { font-size: 0.7rem; margin-bottom: 2px; color: #ffcccc; }
+.photo-desc { font-size: 0.9rem; font-weight: bold; margin: 0; line-height: 1.2; }
+
+/*Loader*/
+/* Contenedor del loader que cubre toda la sección de fotos */
+.loader-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: white; 
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999; 
+}
+
+.photo-grid.hidden {
+  visibility: hidden; 
+  height: 0;
+  overflow: hidden;
+}
+
+/* Loader #8 de css-loaders.com */
+/* HTML: <div class="loader"></div> */
+.loader {
+  width: 100px;
+  height: 50px;
+  border-radius: 100px 100px 0 0;
+  position: relative;
+  overflow: hidden;
+}
+.loader:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -100%;
+  background: radial-gradient(farthest-side at top,#0000 35%,#aa47be,#039be6,#26c6dc,#459e44,#f9ec44,#f68524,#fa3536,#0000) bottom/100% 50% no-repeat;
+  animation: l8 2s infinite;
+}
+@keyframes l8 {
+  0%,20%   {transform: rotate(0)}
+  40%,60%  {transform: rotate(.5turn)}
+  80%,100% {transform: rotate(1turn)}
+}
+
+.loading-text {
+  margin-top: 15px;
+  font-family: 'Dancing Script', cursive;
+  color: #666;
+}
+

@@ -1,0 +1,86 @@
+<div class="parras-container page-transition">
+  <header class="parras-header">
+    <button mat-icon-button routerLink="/"> <mat-icon>arrow_back</mat-icon> </button>
+    <div class="header-text">
+      <h1>Nuestro Primer Viaje</h1>
+      <p>Parras de la Fuente, 2025 🍷</p>
+    </div>
+  </header>
+
+  <div class="scrapbook-grid">
+    <div class="photo-item" *ngFor="let foto of fotosParras; let i = index">
+      <div class="polaroid">
+        <img [src]="foto.url" [alt]="foto.titulo">
+        <div class="caption">{{ foto.titulo }}</div>
+        <div class="tape"></div>
+      </div>
+    </div>
+  </div>
+  <div class="special-message-container">
+  <button class="special-btn" (click)="toggleFamilyModal(true)">
+    <div class="shimmer"></div>
+    <mat-icon class="main-icon">auto_stories</mat-icon>
+    <span>Tenemos un mensaje especial</span>
+    <div class="floating-hearts">
+      <mat-icon class="heart h1">favorite</mat-icon>
+      <mat-icon class="heart h2">favorite</mat-icon>
+      <mat-icon class="heart h3">favorite</mat-icon>
+    </div>
+  </button>
+</div>
+
+  <div class="secret-vault">
+    <div class="divider">
+      <span>🤫 El Baúl de la Fiesta 🤫</span>
+    </div>
+
+    <div *ngIf="!isPartyUnlocked" class="lock-card">
+      <mat-icon class="lock-icon">lock_heart</mat-icon>
+      <h2>Sección Restringida</h2>
+      <p>Solo los que anduvieron en la fiesta conocen la clave.</p>
+
+      <div class="unlock-form">
+        <input type="password" [(ngModel)]="secretAnswer" (keyup.enter)="checkSecret()"
+          placeholder="Escribe la clave...">
+        <button (click)="checkSecret()">Entrar</button>
+      </div>
+
+      <div *ngIf="showError" class="error-message">
+        <mat-icon>error_outline</mat-icon>
+        <span>Nel esa no es la clave </span>
+      </div>
+    </div>
+
+    <div *ngIf="isPartyUnlocked" class="party-grid">
+      <div class="photo-item" *ngFor="let item of contenidoSecreto">
+        <div class="polaroid">
+
+          <img *ngIf="item.tipo === 'foto'" [src]="item.url" [alt]="item.titulo">
+
+          <video *ngIf="item.tipo === 'video'" controls playsinline>
+            <source [src]="item.url" type="video/mp4">
+          </video>
+
+          <div class="caption">{{ item.titulo }}</div>
+          <div class="tape"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="family-modal-overlay" *ngIf="showFamilyModal" (click)="toggleFamilyModal(false)">
+    <div class="family-modal-content" (click)="$event.stopPropagation()">
+      <button class="close-modal" (click)="toggleFamilyModal(false)">
+        <mat-icon>close</mat-icon>
+      </button>
+
+      <div class="modal-body">
+        <h2>Nuestra familia tiene algo para ti... 💖</h2>
+        <video id="familyVideo" controls playsinline>
+          <source src="aimp3.mp4" type="video/mp4">
+          Tu navegador no soporta videos.
+        </video>
+      </div>
+    </div>
+
+  </div>
+</div>
